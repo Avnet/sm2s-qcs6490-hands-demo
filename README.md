@@ -32,3 +32,8 @@ Stop it with Ctrl-C in the terminal.
   picture edge, gets a palm box but no finger lines.
 - Point the camera away from the display, or the hand on the display is detected too.
 - No gesture names yet, one camera.
+
+## Licence
+
+MIT, see `LICENSE`. The models and label files that `install.sh` fetches are not part of this
+repository and come under the terms of their publishers.
