@@ -12,23 +12,23 @@ Qualcomm's hand pipeline from the sample `gst-gesture-recognition` in
 [qualcomm/gst-plugins-imsdk](https://github.com/qualcomm/gst-plugins-imsdk): palm detector, hand region
 step, key point model, overlay.
 
-## Models and labels
-
-- Google's public `gesture_recognizer.task` (float models). Unpack it, then unpack `hand_landmarker.task`
-  inside it. Save `hand_detector.tflite` as `~/hands/models/palm_detection.tflite` and
-  `hand_landmarks_detector.tflite` as `~/hands/models/hand_landmark.tflite`.
-- `palmd_labels.json`, `palmd_settings.json`, `hlandmark_labels.json`, `hlandmark_settings.json` from
-  Qualcomm's IM SDK documentation into `~/hands/labels`.
-
-## Start
+## Install and start
 
 ```
-./run-hands.sh /dev/video0
+./install.sh
+./run.sh
 ```
+
+`install.sh` needs internet and no administrator rights. It fetches Google's public
+`gesture_recognizer.task` (float models) and unpacks the palm detector and the key point model from
+it, and the label and settings files from Qualcomm's IM SDK documentation. All of it goes into `data/`.
+
+`run.sh` takes the first USB camera. Give a device to pick another one: `./run.sh /dev/video2`.
+Stop it with Ctrl-C in the terminal.
 
 ## Known limits
 
 - Hold the hand about 1 m from the camera. A hand that fills much of the picture, or sits at the
   picture edge, gets a palm box but no finger lines.
 - Point the camera away from the display, or the hand on the display is detected too.
-- No install script yet, no gesture names yet, one camera.
+- No gesture names yet, one camera.
