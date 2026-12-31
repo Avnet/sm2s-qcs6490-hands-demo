@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Hands demo for the example images with kernel 6.18 (graphics on Mesa).
+"""Hands demo for the SM2S-QCS6490 example images, kernel 6.6 and 6.18.
 
 Camera, drawing and display use the stock GStreamer elements of the image. The two models (palm
 detector and hand key points) run on the processor through the TensorFlow Lite library that comes
-with Qualcomm's GStreamer set. run.sh starts this program by itself on these images.
+with Qualcomm's GStreamer set. run.sh starts this program.
 
 Usage: hands.py [camera device]   (the word mipi in place of a device: MIPI camera through libcamera)
 Test options: --frames PATTERN reads numbered JPEG files in place of a camera (for example
@@ -289,6 +289,8 @@ class Demo:
             source = ("multifilesrc location=%s caps=image/jpeg,framerate=30/1 ! jpegdec "
                       "! identity sync=true" % a.frames)
         elif a.device == "mipi":
+            if Gst.ElementFactory.find("libcamerasrc") is None:
+                sys.exit("This image has no libcamera element for a MIPI camera.")
             source = "libcamerasrc ! video/x-raw,width=%d,height=%d" % (WIDTH, HEIGHT)
         else:
             formats = subprocess.run(["v4l2-ctl", "-d", a.device, "--list-formats"],
@@ -383,7 +385,7 @@ class Demo:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Hands demo, kernel 6.18 side")
+    parser = argparse.ArgumentParser(description="Hands demo")
     parser.add_argument("device", nargs="?", help="camera device or the word mipi, default: the first USB camera")
     parser.add_argument("--frames", help="numbered JPEG files in place of a camera")
     parser.add_argument("--save", help="folder for JPEG pictures in place of the display")
