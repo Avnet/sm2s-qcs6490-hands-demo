@@ -32,6 +32,8 @@ model. While a hand stays in view, its region for the next picture comes from it
 it, and the label and settings files from Qualcomm's IM SDK documentation. All of it goes into `data/`.
 
 `run.sh` takes the first USB camera. Give a device to pick another one: `./run.sh /dev/video2`.
+Under kernel 6.18 the word `mipi` in place of a device takes a MIPI camera through libcamera:
+`./run.sh mipi`. The camera's device tree must be selected first, see the image's notes on MIPI cameras.
 Stop it with Ctrl-C in the terminal.
 
 ## Known limits
