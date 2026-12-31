@@ -1,11 +1,11 @@
 #!/bin/sh
-# Prepares the hands demo on the SM2S-QCS6490 Ubuntu or Debian example image with kernel 6.6.
+# Prepares the hands demo on the SM2S-QCS6490 Ubuntu or Debian example image (kernel 6.6 or 6.18).
 # Needs internet. Needs no administrator rights: everything goes into the folder data/ here.
 # It prints every step. Run it again at any time, finished steps are skipped.
 set -e
 cd "$(dirname "$0")"
 D=$(pwd)/data
-command -v qcom-gst >/dev/null || { echo "This image has no qcom-gst. The demo needs the example image with kernel 6.6, revision l or later." >&2; exit 1; }
+command -v qcom-gst >/dev/null || { echo "This image has no qcom-gst. The demo needs the example image with kernel 6.6 (revision l or later) or with kernel 6.18 (revision h or later)." >&2; exit 1; }
 mkdir -p "$D/models" "$D/labels"
 if [ -s "$D/models/hand_landmark.tflite" ] && [ -s "$D/models/palm_detection.tflite" ]; then
     echo "have   hand models in $D/models"

@@ -3,8 +3,9 @@
 A USB camera looks at a hand. The mirrored picture shows the palm box and the 21 key points of the
 hand with the finger lines. Only hands are detected. No picture is stored and nothing leaves the board.
 
-**First version, still in development.** For the example images with kernel 6.6, which carry
-Qualcomm's GStreamer plugins. The models run on the GPU.
+**First version, still in development.** For the example images with kernel 6.6 or 6.18, which
+carry Qualcomm's GStreamer plugins. Under kernel 6.6 the models run on the GPU. Under kernel 6.18
+(graphics on Mesa, no OpenCL) they run on the processor, and `run.sh` picks that by itself.
 
 ## Basis
 
